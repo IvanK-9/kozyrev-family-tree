@@ -285,7 +285,10 @@
       </div>
       <div class="filter-group" id="directSwitch">
         <button class="chip active" data-direct="all">Все персоны</button>
-        <button class="chip" data-direct="direct">Только прямые (для меня)</button>
+        <button class="chip" data-direct="direct">Только прямые</button>
+      </div>
+      <div class="filter-group">
+        <select id="rootSelect" class="search-input" style="min-width:210px;max-width:260px;padding:6px 10px;font-size:13px;" title="Смотреть древо от выбранного участника"></select>
       </div>
       <div class="filter-group" id="centuryFilters">
         <button class="chip active" data-century="all">Все века</button>
@@ -397,9 +400,68 @@
     let activeBranch = "all";
     let activeDirect = "all";
     let activeCentury = "all";
+    let activeRootId = 1;
     let searchQuery = "";
 
-    function isDirect(p) {
+    const PARENTS_MAP = new Map();
+    const CHILDREN_MAP = new Map();
+
+    function buildGraph() {
+      RAW_DATA.forEach(p => {
+        PARENTS_MAP.set(p.id, []);
+        CHILDREN_MAP.set(p.id, []);
+      });
+      RAW_DATA.forEach(p => {
+        if (!p.parents) return;
+        const parts = p.parents.split("+").map(s => s.trim().toLowerCase()).filter(Boolean);
+        parts.forEach(part => {
+          const words = part.split(/\s+/).filter(w => w.length > 2);
+          const match = RAW_DATA.find(cand => {
+            if (cand.id === p.id) return false;
+            const cname = cand.name.toLowerCase();
+            return words.every(w => cname.includes(w));
+          });
+          if (match) {
+            if (!PARENTS_MAP.get(p.id).includes(match.id)) PARENTS_MAP.get(p.id).push(match.id);
+            if (!CHILDREN_MAP.get(match.id).includes(p.id)) CHILDREN_MAP.get(match.id).push(p.id);
+          }
+        });
+      });
+    }
+    buildGraph();
+
+    function getAncestors(rootId) {
+      const dist = new Map();
+      const q = [[rootId, 0]];
+      while (q.length) {
+        const [id, d] = q.shift();
+        if (dist.has(id)) continue;
+        dist.set(id, d);
+        (PARENTS_MAP.get(id) || []).forEach(pid => {
+          if (!dist.has(pid)) q.push([pid, d + 1]);
+        });
+      }
+      return dist;
+    }
+
+    function getRelativeRole(p, rootId, ancMap) {
+      if (rootId === 1) return p.role;
+      if (p.id === rootId) return "я (точка отсчёта)";
+      const d = ancMap.get(p.id);
+      const isF = p.sex === "Ж";
+      if (d === 1) return isF ? "мать" : "отец";
+      if (d === 2) return isF ? "бабушка" : "дед";
+      if (d === 3) return isF ? "прабабушка" : "прадед";
+      if (d >= 4) return `${"пра".repeat(d - 2)}${isF ? "бабушка" : "дед"}`;
+      if ((CHILDREN_MAP.get(rootId) || []).includes(p.id)) return isF ? "дочь" : "сын";
+      const rParents = PARENTS_MAP.get(rootId) || [];
+      const pParents = PARENTS_MAP.get(p.id) || [];
+      if (rParents.length && rParents.some(rp => pParents.includes(rp))) return isF ? "сестра" : "брат";
+      return p.role;
+    }
+
+    function isDirect(p, ancMap) {
+      if (activeRootId !== 1) return ancMap.has(p.id);
       if (p.id === 1) return true;
       const r = (p.role || "").toLowerCase();
       if (/двоюрод|троюрод|брат|сестр|дочь|сын|дяд|тёт|тет|племян|внук|супруг|жена|муж/.test(r)) return false;
@@ -429,10 +491,11 @@
 
     function render() {
       const q = searchQuery.trim().toLowerCase();
+      const ancMap = getAncestors(activeRootId);
       const filtered = RAW_DATA.filter(p => {
         const b = getBranch(p);
         if (activeBranch !== "all" && b !== activeBranch) return false;
-        if (activeDirect === "direct" && !isDirect(p)) return false;
+        if (activeDirect === "direct" && !isDirect(p, ancMap)) return false;
         if (activeCentury !== "all" && getCentury(p) !== activeCentury) return false;
         if (!q) return true;
         return (p.name + " " + p.maiden + " " + p.place + " " + p.role + " " + p.note).toLowerCase().includes(q);
@@ -475,7 +538,7 @@
                     : `<div class="avatar-placeholder ${bClass}">${initials}</div>`}
                   <div class="card-name">${p.name}</div>
                   <div class="card-meta">${dates}</div>
-                  <div class="card-role">${p.role}</div>
+                  <div class="card-role">${getRelativeRole(p, activeRootId, ancMap)}</div>
                 </div>
               `;
             }).join("")}
@@ -537,6 +600,19 @@
       document.querySelectorAll("#centuryFilters .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       activeCentury = btn.dataset.century;
+      render();
+    });
+
+    const rootSel = document.getElementById("rootSelect");
+    RAW_DATA.slice(0, 60).forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = "Смотреть от: " + p.name;
+      if (p.id === 1) opt.selected = true;
+      rootSel.appendChild(opt);
+    });
+    rootSel.addEventListener("change", e => {
+      activeRootId = parseInt(e.target.value, 10) || 1;
       render();
     });
 
