@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новые находки и статусы исследования</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --yellow: #ca8a04;
+      --yellow-bg: #fef9c3;
+      --brown: #92400e;
+      --brown-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin: 0 0 6px; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .badge.brown { background: var(--brown-bg); color: var(--brown); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .filter-btn.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .section-head {
+      padding: 14px 18px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #fcfcfd;
+    }
+    .src { color: var(--muted); font-size: 0.83rem; }
+    @media (max-width: 720px) {
+      th:nth-child(3), td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Новые находки и статусы генеалогического поиска</h1>
+    <div class="subtitle">Актуально на 17.12.2026 • ГАСО (1829, 1831, 1846, 1865), РГАДА (Сольвычегодск 1710), семейная схема Корниловых, ДНК</div>
+
+    <div class="legend">
+      <span><span class="badge green">✓ Достоверно</span> подтверждено документом или прямой схемой</span>
+      <span><span class="badge yellow">✓ Вероятно / проверяем</span> требует сверки скана или ЗАГС/архива</span>
+      <span><span class="badge brown">✓ Гипотеза</span> пока невозможно установить</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterRows('all', this)">Все</button>
+      <button class="filter-btn" onclick="filterRows('green', this)">🟢 Достоверно</button>
+      <button class="filter-btn" onclick="filterRows('yellow', this)">🟡 Вероятно / проверяем</button>
+      <button class="filter-btn" onclick="filterRows('brown', this)">🟤 Гипотеза</button>
+    </div>
+
+    <div class="section">
+      <div class="section-head">Урал — Максимовы, Корниловы, Новых (ГАСО и схема)</div>
+      <table>
+        <thead>
+          <tr><th style="width:170px">Статус</th><th>Находка</th><th style="width:240px">Источник</th></tr>
+        </thead>
+        <tbody>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>Мать деда Петра Максимова — <strong>Анастасия Фёдоровна Корнилова (1899–1980)</strong>; её родители — <strong>Фёдор Афанасьевич Корнилов (1865–1933)</strong> и <strong>Анна Ильинична (1867–1940)</strong>; зафиксированы 9 братьев и сестёр (Сысоева, Ершова, Шумихина, Анисья, Мелёшкина, Павел, Пётр, Фёдор, Илья).</td>
+            <td class="src">Семейная схема от кузена Евгения Максимова (54332.jpg)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В октябре 1846 г. в <strong>д. Губернской</strong> зафиксирован <strong>Афанасий Иосифов Корнилов</strong> — вероятный отец Фёдора Афанасьевича (1865).</td>
+            <td class="src">ГАСО 1846, с. Кузнецкое (01_6_1_115, скан 169364)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В 1846 г. в приходе с. Кузнецкого и д. Губернской найдены <strong>Максимовы</strong>: Прокопий, Антип, Георгий/Егор Ефимов, Фёдор Ефимов, Амост Ефимов.</td>
+            <td class="src">ГАСО 1846 (01_6_1_115, лл. 864–940)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В 1831 г. в с. Кузнецком и д. Губернской уже жили <strong>Корниловы, Максимовы, Новых</strong>, а также носители фамилий всех 4 сестёр-свойственниц и 5 совпаденческих фамилий 23andMe.</td>
+            <td class="src">ГАСО 1831 (01_6_3_351, сканы 2387220–2387229)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В оглавлении дела 1829 г. с. Кузнецкое и д. Губернская отсутствуют (метрики нужно искать в других делах).</td>
+            <td class="src">ГАСО 1829 (01_6_3_329, скан 2376411)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В 1865 г. в браках с. Багаряк зафиксированы <strong>Шабуровы, Поздеевы, Шадрины, Сысоевы</strong>; в рождениях — <strong>Новых</strong> (Стефан и Косма Степановы), <strong>Сысоев</strong> (Степан Ильич), <strong>Шумихины</strong> (д. Шабурова), <strong>Шабуровы, Комлевы, Шадрин</strong>.</td>
+            <td class="src">ГАСО 1865, с. Багаряк (01_6_1_215, лл. 316–394об)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>В 1870 г. в с. Багаряк зафиксированы <strong>Максимовы</strong> (<em>Кондрат Максимов</em>, <em>Дария Максимова</em>, <em>Евгения Максимова</em>), <strong>Новых</strong> (<em>Павел Иванов Новых</em> из д. Талкай, <em>Максим Фролов Новых</em>, диакон <em>Николай Новых</em>), <strong>Корниловы</strong>, <strong>Пестовы</strong>, <strong>Комлевы</strong>.</td>
+            <td class="src">ГАСО 1870, с. Багаряк (01_6_3_596, лл. 1–174)</td>
+          </tr>
+          <tr data-status="yellow">
+            <td><span class="badge yellow">✓ Вероятно / проверяем</span></td>
+            <td>В 1865 г. в с. Багаряк найдены: восприемник <em>Корнилов / Федор Макаров Корнилов [?]</em> (л. 329об), <em>Николай Степанов Мелешкин [?]</em> (л. 320об) и сомнительный <em>Максимов [?]</em> в браках (скан 164156). Требуется визуальная сверка сканов.</td>
+            <td class="src">ГАСО 1865 (01_6_1_215, л. 320об, 329об, скан 164156)</td>
+          </tr>
+          <tr data-status="yellow">
+            <td><span class="badge yellow">✓ Вероятно / проверяем</span></td>
+            <td>Установление имени отца деда Петра Максимова (мужа Анастасии Фёдоровны Корниловой) и точной записи о рождении Анастасии (1899 г., с. Губернское / Багаряк).</td>
+            <td class="src">ОГАЧО: Ф. И-226, Оп. 30, Д. 10; Оп. 4, Д. 304; ЗАГС</td>
+          </tr>
+          <tr data-status="brown">
+            <td><span class="badge brown">✓ Гипотеза</span></td>
+            <td>Связь второго уральского ДНК-кластера (<em>Nikita Nekliudov 0.46%</em>, <em>Nina Prokopieva 0.24%</em>, <em>Daria Pentas 0.29%</em>) с конкретной деревней прихода Багаряк / Кузнецкое.</td>
+            <td class="src">23andMe (анкеты совпаденцев)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-head">Вятка и Север — Козыревы (Сольвычегодск 1710, ВОВ, ЦГАКО)</div>
+      <table>
+        <thead>
+          <tr><th style="width:170px">Статус</th><th>Находка</th><th style="width:240px">Источник</th></tr>
+        </thead>
+        <tbody>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>Зафиксирован отток Козыревых из <strong>д. Козьминской</strong> Сольвычегодского уезда: <strong>Афонасий Иванов Козырев</strong> (ушёл в 1706 г.) и <strong>Иван и Данило Тимофеевы Козыревы</strong> (ушли в 1705 г.) в Сибирь / на Урал.</td>
+            <td class="src">Перепись 1710 г. (РГАДА Ф. 1209, Оп. 1, Д. 1083)</td>
+          </tr>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>Подтверждены данные по братьям деда: <strong>Вениамин Ильич Козырев</strong> (1924–19.07.1943, д. Васькинцы) и <strong>Геннадий Ильич Козырев</strong> (1923–06.1943, пропал без вести); в выборке по Сунской вол. / Васькинцам также найден <strong>Прокопий Исаакович Козырев</strong>.</td>
+            <td class="src">1418museum.ru / ЦАМО / Родная Вятка (4315310018)</td>
+          </tr>
+          <tr data-status="yellow">
+            <td><span class="badge yellow">✓ Вероятно / проверяем</span></td>
+            <td>Ожидание ответа из ЦГАКО по рождению <strong>Ильи Васильевича Козырева</strong> (~1894 г., с. Суна) и похозяйственным книгам Медвеженского с/с.</td>
+            <td class="src">Запрос ЦГАКО (Ф. 237, Оп. 226, Д. 435)</td>
+          </tr>
+          <tr data-status="brown">
+            <td><span class="badge brown">✓ Гипотеза</span></td>
+            <td>Прямая поколенная цепочка от сольвычегодских Козыревых (1705–1710 гг.) до починка Широковского (д. Васькинцы) на Вятке.</td>
+            <td class="src">Требуются ревизии 1719–1858 гг.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-head">Кострома — Моряковы, Смирновы, Голубковы</div>
+      <table>
+        <thead>
+          <tr><th style="width:170px">Статус</th><th>Находка</th><th style="width:240px">Источник</th></tr>
+        </thead>
+        <tbody>
+          <tr data-status="green">
+            <td><span class="badge green">✓ Достоверно</span></td>
+            <td>Уточнены приходы в ГАКО: <strong>д. Мослово</strong> → Георгиевская ц. с. Верхневолостного (метрики `1843–1859`, `1885–1917`); <strong>д. Бараново</strong> → Воскресенская ц. с. Молвитино (`1869–1919`).</td>
+            <td class="src">ГАКО (справка от Antares_1975)</td>
+          </tr>
+          <tr data-status="yellow">
+            <td><span class="badge yellow">✓ Вероятно / проверяем</span></td>
+            <td>Поиск рождения <strong>Анны Ивановны Смирновой</strong> (14.02.1901, д. Мослово Халбужской вол.) и <strong>Александра Васильевича Морякова</strong> (1898/1900, д. Бараново) через частного исследователя в ГАКО.</td>
+            <td class="src">ГАКО (Ф. 56, Оп. 13), переписка на ВГД</td>
+          </tr>
+          <tr data-status="brown">
+            <td><span class="badge brown">✓ Гипотеза</span></td>
+            <td>Привязка костромского ДНК-кластера 23andMe (<em>Alexey Zavyalov 0.48%</em>, <em>Sergei Egorov 0.37%</em>) к приходам Мантуровского / Кологривского уезда.</td>
+            <td class="src">23andMe (совпаденцы неактивны &gt;6 мес.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function filterRows(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('tbody tr').forEach(tr => {
+        tr.style.display = (status === 'all' || tr.dataset.status === status) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
