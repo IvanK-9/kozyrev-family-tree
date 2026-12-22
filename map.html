@@ -10,11 +10,16 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
     header { padding: 12px 18px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     header h1 { font-size: 16px; font-weight: 600; }
-    header nav a { color: #38bdf8; text-decoration: none; font-size: 14px; margin-left: 14px; }
-    header nav a:hover { text-decoration: underline; }
+    header nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; margin-left: 10px; padding: 3px 9px; border-radius: 6px; }
+    header nav a:hover { color: #fff; background: #334155; }
+    header nav a.active { color: #0f172a; background: #38bdf8; font-weight: 600; }
+    .filters { background: #0f172a; border-bottom: 1px solid #334155; padding: 8px 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+    .filters button { background: #1e293b; color: #cbd5e1; border: 1px solid #475569; padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; }
+    .filters button:hover { background: #334155; color: #fff; }
+    .filters button.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; font-weight: 600; }
     #map { flex: 1; width: 100%; }
     .legend { background: rgba(15, 23, 42, 0.94); color: #e2e8f0; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569; font-size: 12px; line-height: 1.7; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
-    .legend-title { font-weight: 600; color: #f8fafc; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.02em; }
+    .legend-title { font-weight: 600; color: #f8fafc; margin-bottom: 4px; font-size: 12px; }
     .legend-item { display: flex; align-items: center; gap: 8px; }
     .line { width: 24px; height: 3px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
     .line.solid-vyatka { background: #38bdf8; }
@@ -25,7 +30,7 @@
     .line.dashed-north { border-top: 2px dashed #94a3b8; height: 0; }
     .line.dashed-dna { border-top: 2px dashed #22c55e; height: 0; }
     .pulse-marker {
-      width: 16px; height: 16px; border-radius: 50%;
+      width: 18px; height: 18px; border-radius: 50%;
       background: #f43f5e; border: 2px solid #fff;
       box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.35), 0 0 18px rgba(244, 63, 94, 0.8);
     }
@@ -36,10 +41,19 @@
     <h1>Карта миграций и судеб рода (1678–2026)</h1>
     <nav>
       <a href="index.html">Древо (118)</a>
+      <a href="map.html" class="active">Карта миграций</a>
       <a href="timeline.html">Таймлайн</a>
       <a href="findings.html">Находки</a>
     </nav>
   </header>
+  <div class="filters">
+    <span style="color:#94a3b8;">Эпоха:</span>
+    <button data-era="all" class="active">Все</button>
+    <button data-era="17-18">XVII–XVIII вв.</button>
+    <button data-era="19">XIX в.</button>
+    <button data-era="20">XX в.</button>
+    <button data-era="21">XXI в.</button>
+  </div>
   <div id="map"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -52,108 +66,79 @@
     }).addTo(map);
 
     const nodes = [
-      {
-        coords: [61.33, 46.92],
-        color: '#94a3b8',
-        title: 'Сольвычегодск (Усольский уезд)',
-        desc: 'XVII–XVIII вв. Гипотетический исходный регион миграции на Вятку.'
-      },
-      {
-        coords: [65.02, 35.71],
-        color: '#fb7185',
-        title: 'Соловецкие острова — Школа юнг СФ',
-        desc: '1942–1945 гг. Учёба и служба деда <b>Евгения Ильича Козырева</b> (1929–2007).'
-      },
-      {
-        coords: [58.29, 51.40],
-        color: '#38bdf8',
-        title: 'с. Суна / д. Васькинцы (поч. Широковское)',
-        desc: 'Батина линия: КОЗЫРЕВЫ (1678–1958 гг.).<br>Шифры: РГАДА 1209-1-521 (1678), ЦГАКО 170-1-133а (1722), РГАДА 350-2-3869 (1745), Ф. 237 Оп. 226 Д. 435 (1894).'
-      },
-      {
-        coords: [58.23, 51.18],
-        color: '#22c55e',
-        title: 'с. Верхосунское (ДНК-стык Chr 10)',
-        desc: 'Оксана Полтавская / Сапожникова — 21.7 cM на Chr 10 (Кулябины, Опарины). 10–15 км от с. Суна.'
-      },
-      {
-        coords: [58.31, 48.35],
-        color: '#22c55e',
-        title: 'Котельничский уезд (д. Росляки / Катни)',
-        desc: 'Наталья Валова — 32.3 cM (макс. 15 cM на Chr 12). Валовы и Вепревы.'
-      },
-      {
-        coords: [56.22, 61.18],
-        color: '#f59e0b',
-        title: 'с. Багаряк (Челябинская обл.)',
-        desc: 'Мамина линия: МАКСИМОВЫ, Новых (1831–1956 гг.). Расшифрованы сканы ГАСО за 1831, 1846, 1865, 1870, 1871 гг.'
-      },
-      {
-        coords: [55.44, 60.53],
-        color: '#f59e0b',
-        title: 'с. Губернское (Челябинская обл.)',
-        desc: 'Линия КОРНИЛОВЫХ (1865–1994 гг.): Фёдор Афанасьевич, Анна Ильинична, Анастасия Фёдоровна и 9 братьев/сестёр.'
-      },
-      {
-        coords: [55.66, 61.61],
-        color: '#38bdf8',
-        title: 'с. Муслюмово (Челябинская обл.)',
-        desc: 'Место знакомства Зои Александровны Моряковой и Евгения Ильича Козырева.'
-      },
-      {
-        coords: [58.33, 44.75],
-        color: '#a855f7',
-        title: 'д. Мослово / д. Матёра (Костромская обл.)',
-        desc: 'СМИРНОВЫ: Анна Ивановна (14.02.1901, приход с. Верхневолостное). ДНК-стык Chr 9 (18.8 cM, Мария Менжунова).'
-      },
-      {
-        coords: [58.15, 41.58],
-        color: '#a855f7',
-        title: 'Сусанино (Костромская обл.)',
-        desc: 'МОРЯКОВЫ: линия бабушки Зои Александровны Моряковой.'
-      }
+      { coords: [61.33, 46.92], color: '#94a3b8', eras: ['17-18'], title: 'Сольвычегодск (Усольский уезд)', desc: 'XVII–XVIII вв. Гипотетический исходный регион миграции на Вятку.' },
+      { coords: [65.02, 35.71], color: '#fb7185', eras: ['20'], title: 'Соловецкие острова — Школа юнг СФ', desc: '1942–1945 гг. Учёба и служба деда <b>Евгения Ильича Козырева</b> (1929–2007).' },
+      { coords: [58.29, 51.40], color: '#38bdf8', eras: ['17-18','19','20'], title: 'с. Суна / д. Васькинцы (поч. Широковское)', desc: 'Отцовская линия: КОЗЫРЕВЫ (1678–1958 гг.).<br>Шифры: РГАДА 1209-1-521 (1678), ЦГАКО 170-1-133а (1722), РГАДА 350-2-3869 (1745), Ф. 237 Оп. 226 Д. 435 (1894).' },
+      { coords: [57.75, 51.49], color: '#38bdf8', eras: ['20','21'], title: 'п. Уни (Кировская обл.)', desc: 'Современное проживание родственников по вятской ветке (линия Козыревых).' },
+      { coords: [58.23, 51.18], color: '#22c55e', eras: ['19','21'], title: 'с. Верхосунское (ДНК-стык Chr 10)', desc: 'Оксана Полтавская / Сапожникова — 21.7 cM на Chr 10 (Кулябины, Опарины). 10–15 км от с. Суна.' },
+      { coords: [58.31, 48.35], color: '#22c55e', eras: ['19','21'], title: 'Котельничский уезд (д. Росляки / Катни)', desc: 'Наталья Валова — 32.3 cM (макс. 15 cM на Chr 12). Валовы и Вепревы.' },
+      { coords: [56.22, 61.18], color: '#f59e0b', eras: ['19','20'], title: 'с. Багаряк (Челябинская обл.)', desc: 'Материнская линия: МАКСИМОВЫ, Новых (1831–1956 гг.). Расшифрованы сканы ГАСО за 1831, 1846, 1865, 1870, 1871 гг.' },
+      { coords: [55.44, 60.53], color: '#f59e0b', eras: ['19','20'], title: 'с. Губернское (Челябинская обл.)', desc: 'Линия КОРНИЛОВЫХ (1865–1994 гг.): Фёдор Афанасьевич, Анна Ильинична, Анастасия Фёдоровна и 9 братьев/сестёр.' },
+      { coords: [55.66, 61.61], color: '#38bdf8', eras: ['20'], title: 'с. Муслюмово (Челябинская обл.)', desc: 'Место знакомства Зои Александровны Моряковой и Евгения Ильича Козырева (родители отца).' },
+      { coords: [58.33, 44.75], color: '#a855f7', eras: ['19','20'], title: 'д. Мослово / д. Матёра (Костромская обл.)', desc: 'Отцовская линия (бабушка): СМИРНОВЫ — Анна Ивановна (14.02.1901, приход с. Верхневолостное). ДНК-стык Chr 9 (18.8 cM).' },
+      { coords: [58.15, 41.58], color: '#a855f7', eras: ['19','20'], title: 'Сусанино (Костромская обл.)', desc: 'Отцовская линия (бабушка): МОРЯКОВЫ.' }
     ];
 
-    nodes.forEach(n => {
-      L.circleMarker(n.coords, {
-        radius: 8,
-        fillColor: n.color,
-        color: '#ffffff',
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.92
-      }).addTo(map).bindPopup(`<strong>${n.title}</strong><br>${n.desc}`);
-    });
+    const routes = [
+      { pts: [[61.33, 46.92], [58.29, 51.40]], eras: ['17-18'], style: { color: '#94a3b8', weight: 2.5, dashArray: '7, 7' } },
+      { pts: [[58.29, 51.40], [57.75, 51.49]], eras: ['20','21'], style: { color: '#38bdf8', weight: 2.5 } },
+      { pts: [[58.29, 51.40], [65.02, 35.71]], eras: ['20'], style: { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6' } },
+      { pts: [[65.02, 35.71], [55.66, 61.61]], eras: ['20'], style: { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6', opacity: 0.75 } },
+      { pts: [[58.29, 51.40], [55.66, 61.61]], eras: ['20'], style: { color: '#38bdf8', weight: 3 } },
+      { pts: [[56.22, 61.18], [55.66, 61.61]], eras: ['19','20'], style: { color: '#f59e0b', weight: 3 } },
+      { pts: [[55.44, 60.53], [56.22, 61.18]], eras: ['19','20'], style: { color: '#f59e0b', weight: 3 } },
+      { pts: [[58.33, 44.75], [58.15, 41.58]], eras: ['19','20'], style: { color: '#a855f7', weight: 3 } },
+      { pts: [[58.15, 41.58], [55.66, 61.61]], eras: ['20'], style: { color: '#a855f7', weight: 3, opacity: 0.85 } },
+      { pts: [[55.66, 61.61], [59.33, 18.07]], eras: ['21'], style: { color: '#f43f5e', weight: 2.5, opacity: 0.85 } },
+      { pts: [[58.29, 51.40], [58.23, 51.18]], eras: ['19','21'], style: { color: '#22c55e', weight: 2, dashArray: '5, 6' } },
+      { pts: [[58.29, 51.40], [58.31, 48.35]], eras: ['19','21'], style: { color: '#22c55e', weight: 2, dashArray: '5, 6' } }
+    ];
 
-    // Подсвеченная текущая точка: Стокгольм
+    const layerGroup = L.layerGroup().addTo(map);
     const pulseIcon = L.divIcon({
       className: '',
       html: '<div class="pulse-marker"></div>',
-      iconSize: [16, 16],
-      iconAnchor: [8, 8]
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
     });
-    L.marker([59.33, 18.07], { icon: pulseIcon })
-      .addTo(map)
-      .bindPopup('<strong>Стокгольм (Швеция)</strong><br>Современная точка: <b>Иван Козырев</b> (2026 г.).');
 
-    // Гипотетическая миграция с Русского Севера на Вятку
-    L.polyline([[61.33, 46.92], [58.29, 51.40]], { color: '#94a3b8', weight: 2.5, dashArray: '7, 7' }).addTo(map);
-    // Служба / учёба деда: Вятка -> Соловки -> Урал (Муслюмово)
-    L.polyline([[58.29, 51.40], [65.02, 35.71]], { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6' }).addTo(map);
-    L.polyline([[65.02, 35.71], [55.66, 61.61]], { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6', opacity: 0.75 }).addTo(map);
-    // Вятка -> Муслюмово
-    L.polyline([[58.29, 51.40], [55.66, 61.61]], { color: '#38bdf8', weight: 3 }).addTo(map);
-    // Багаряк / Губернское -> Муслюмово
-    L.polyline([[56.22, 61.18], [55.66, 61.61]], { color: '#f59e0b', weight: 3 }).addTo(map);
-    L.polyline([[55.44, 60.53], [56.22, 61.18]], { color: '#f59e0b', weight: 3 }).addTo(map);
-    // Кострома -> Муслюмово
-    L.polyline([[58.33, 44.75], [58.15, 41.58]], { color: '#a855f7', weight: 3 }).addTo(map);
-    L.polyline([[58.15, 41.58], [55.66, 61.61]], { color: '#a855f7', weight: 3, opacity: 0.85 }).addTo(map);
-    // Современная линия: Багаряк/Муслюмово -> Стокгольм
-    L.polyline([[55.66, 61.61], [59.33, 18.07]], { color: '#f43f5e', weight: 2.5, opacity: 0.85 }).addTo(map);
-    // ДНК-связи
-    L.polyline([[58.29, 51.40], [58.23, 51.18]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
-    L.polyline([[58.29, 51.40], [58.31, 48.35]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
+    function renderEra(era) {
+      layerGroup.clearLayers();
+      routes.forEach(r => {
+        if (era === 'all' || r.eras.includes(era)) {
+          L.polyline(r.pts, r.style).addTo(layerGroup);
+        }
+      });
+      nodes.forEach(n => {
+        if (era === 'all' || n.eras.includes(era)) {
+          const popupHtml = `<strong>${n.title}</strong><br>${n.desc}`;
+          // Видимая точка
+          L.circleMarker(n.coords, {
+            radius: 10, fillColor: n.color, color: '#ffffff',
+            weight: 2, opacity: 1, fillOpacity: 0.92
+          }).addTo(layerGroup).bindPopup(popupHtml);
+          // Увеличенная прозрачная зона клика для удобного попадания мышкой
+          L.circleMarker(n.coords, {
+            radius: 20, stroke: false, fillOpacity: 0.01, interactive: true
+          }).addTo(layerGroup).bindPopup(popupHtml);
+        }
+      });
+      if (era === 'all' || era === '21') {
+        L.marker([59.33, 18.07], { icon: pulseIcon })
+          .addTo(layerGroup)
+          .bindPopup('<strong>Стокгольм (Швеция)</strong><br>Современная точка: <b>Иван Козырев</b> (2026 г.).');
+      }
+    }
+
+    renderEra('all');
+
+    document.querySelectorAll('.filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderEra(btn.dataset.era);
+      });
+    });
 
     const legend = L.control({ position: 'bottomright' });
     legend.onAdd = () => {
@@ -162,7 +147,7 @@
         <div class="legend-title">Легенда маршрутов</div>
         <div class="legend-item"><span class="line solid-current"></span> Современный маршрут (→ Стокгольм)</div>
         <div class="legend-item"><span class="line dashdot-navy"></span> Учёба и служба (Школа юнг, Соловки)</div>
-        <div class="legend-item"><span class="line solid-vyatka"></span> Вятка (Козыревы)</div>
+        <div class="legend-item"><span class="line solid-vyatka"></span> Вятка (Козыревы / п. Уни)</div>
         <div class="legend-item"><span class="line solid-ural"></span> Урал (Максимовы / Корниловы)</div>
         <div class="legend-item"><span class="line solid-kostroma"></span> Кострома (Моряковы / Смирновы)</div>
         <div class="legend-item"><span class="line dashed-north"></span> Гипотеза (XVII–XVIII вв.)</div>
