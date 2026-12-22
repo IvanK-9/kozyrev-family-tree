@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Таймлайн эпох — Род Козыревых / Максимовых / Моряковых</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.55; }
+    header { padding: 14px 20px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 16px; font-weight: 600; color: #f8fafc; }
+    header nav a { color: #38bdf8; text-decoration: none; font-size: 14px; margin-left: 14px; }
+    header nav a:hover { text-decoration: underline; }
+    main { max-width: 860px; margin: 28px auto 60px; padding: 0 20px; }
+    .timeline { position: relative; padding-left: 30px; border-left: 2px solid #334155; }
+    .item { position: relative; margin-bottom: 24px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 18px; }
+    .item::before { content: ""; position: absolute; left: -37px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #38bdf8; border: 2px solid #0f172a; }
+    .item.ural::before { background: #f59e0b; }
+    .item.kostroma::before { background: #a855f7; }
+    .item.hypo::before { background: #94a3b8; }
+    .year { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: #38bdf8; margin-bottom: 4px; }
+    .item.ural .year { color: #fbbf24; }
+    .item.kostroma .year { color: #c084fc; }
+    .item.hypo .year { color: #94a3b8; }
+    .title { font-size: 16px; font-weight: 600; color: #f8fafc; margin-bottom: 6px; }
+    .desc { font-size: 14px; color: #cbd5e1; }
+    .tag { display: inline-block; margin-top: 8px; padding: 2px 8px; font-size: 12px; border-radius: 999px; background: #0f172a; border: 1px solid #475569; color: #cbd5e1; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; background: #0f172a; padding: 1px 5px; border-radius: 4px; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Таймлайн эпох и документов (1678–2026)</h1>
+    <nav>
+      <a href="index.html">Древо (118)</a>
+      <a href="map.html">Карта миграций</a>
+      <a href="findings.html">Находки</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="timeline">
+      <div class="item hypo">
+        <div class="year">1678 г.</div>
+        <div class="title">Перепись Сунской волости (Хлыновский уезд)</div>
+        <div class="desc">Вотчина Успенского Трифонова монастыря. Гипотетическая связь с переселением с Русского Севера (Сольвычегодск / Усольский уезд).</div>
+        <span class="tag">РГАДА <code>Ф. 1209, Оп. 1, Д. 521</code></span>
+      </div>
+
+      <div class="item">
+        <div class="year">1719–1748 гг.</div>
+        <div class="title">1-я и 2-я ревизии: Козыревы и Ежовы в с. Суна</div>
+        <div class="desc">Козыревы зафиксированы в д. Монастырской (приход Воскресенской церкви с. Суна). Ежовы жили в д. Воронской (1-я и 2-я ревизии).</div>
+        <span class="tag">ЦГАКО <code>Ф. 170, Оп. 1, Д. 133а</code></span>
+        <span class="tag">РГАДА <code>Ф. 350, Оп. 2, Д. 3869 / 3884</code></span>
+      </div>
+
+      <div class="item">
+        <div class="year">1795–1797 гг.</div>
+        <div class="title">5-я ревизия по починку Козыревскому и ранние метрики Суны</div>
+        <div class="desc">Соседнее гнездо Козыревых в Кленовском обществе (Сунская волость).</div>
+        <span class="tag">ЦГАКО <code>Ф. 538, Оп. 22, Д. 48</code></span>
+        <span class="tag">ЦГАКО <code>Ф. 243, Оп. 2, Д. 2</code></span>
+      </div>
+
+      <div class="item ural">
+        <div class="year">1831–1871 гг.</div>
+        <div class="title">Исповедные росписи и метрики Урала (ГАСО)</div>
+        <div class="desc">с. Багаряк и с. Кузнецкое — расшифрованы сканы за 1831, 1846, 1865, 1870 и 1871 гг. (линии Максимовых и Новых).</div>
+        <span class="tag">ГАСО <code>01_6_3_351</code></span>
+        <span class="tag">ГАСО <code>01_6_3_596</code></span>
+        <span class="tag">ГАСО <code>01_6_3_603</code></span>
+      </div>
+
+      <div class="item ural">
+        <div class="year">1865–1899 гг.</div>
+        <div class="title">Ветка Корниловых (с. Губернское, Аргаяшский р-н)</div>
+        <div class="desc">Фёдор Афанасьевич Корнилов (1865–1933) и Анна Ильинична (1867–1940), их дочь Анастасия Фёдоровна (1899–1980) и 9 братьев и сестёр.</div>
+        <span class="tag">Подтверждено семейной схемой</span>
+      </div>
+
+      <div class="item">
+        <div class="year">~1894 г.</div>
+        <div class="title">Рождение Ильи Васильевича Козырева (д. Васькинцы)</div>
+        <div class="desc">Прадед по отцовской линии. Ожидаем ответ ЦГАКО на запрос по метрике с. Суна за 1894 г.</div>
+        <span class="tag">ЦГАКО <code>Ф. 237, Оп. 226, Д. 435</code></span>
+      </div>
+
+      <div class="item kostroma">
+        <div class="year">14.02.1901 г.</div>
+        <div class="title">Рождение Анны Ивановны Смирновой (Костромская губ.)</div>
+        <div class="desc">д. Мослово, Халбужская волость, Кологривский уезд (ожидаемый приход — Георгиевская ц. с. Верхневолостное).</div>
+        <span class="tag">ГАКО (в работе через VGD)</span>
+      </div>
+
+      <div class="item">
+        <div class="year">1929–1945 гг.</div>
+        <div class="title">Евгений Ильич Козырев и поколение ВОВ</div>
+        <div class="desc">Дед Евгений Ильич (1929–2007) — выпускник Соловецкой школы юнг Северного флота. Брат бабушки Яков Семёнович Ежов (1922–1942) — пропал без вести.</div>
+        <span class="tag">ЦВМА (Гатчина)</span>
+        <span class="tag">Память народа</span>
+      </div>
+
+      <div class="item ural">
+        <div class="year">1940-е – 1956 гг.</div>
+        <div class="title">с. Муслюмово и с. Багаряк (Челябинская обл.)</div>
+        <div class="desc">Знакомство Зои Александровны Моряковой и Евгения Ильича Козырева в с. Муслюмово. Рождение мамы Татьяны Петровны Максимовой (22.01.1956, с. Багаряк).</div>
+        <span class="tag">Семейный архив</span>
+      </div>
+
+      <div class="item">
+        <div class="year">2026 г.</div>
+        <div class="title">Древо на 118 персон и ДНК-карта</div>
+        <div class="desc">Подтверждены ДНК-стыки по Костроме (Chr 9, 18.8 cM), Вятке/Верхосунскому (Chr 10, 21.7 cM) и Котельничскому уезду (Chr 12, 32.3 cM).</div>
+        <span class="tag">GEDmatch / 23andMe / FTDNA</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
