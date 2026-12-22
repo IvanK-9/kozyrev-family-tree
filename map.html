@@ -10,33 +10,41 @@
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
     header { padding: 12px 18px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     header h1 { font-size: 16px; font-weight: 600; }
-    header a { color: #38bdf8; text-decoration: none; font-size: 14px; }
-    header a:hover { text-decoration: underline; }
+    header nav a { color: #38bdf8; text-decoration: none; font-size: 14px; margin-left: 14px; }
+    header nav a:hover { text-decoration: underline; }
     #map { flex: 1; width: 100%; }
-    .legend { background: rgba(15, 23, 42, 0.92); color: #e2e8f0; padding: 10px 14px; border-radius: 8px; border: 1px solid #475569; font-size: 12px; line-height: 1.6; }
+    .legend { background: rgba(15, 23, 42, 0.94); color: #e2e8f0; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569; font-size: 12px; line-height: 1.7; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .legend-title { font-weight: 600; color: #f8fafc; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.02em; }
     .legend-item { display: flex; align-items: center; gap: 8px; }
-    .line { width: 22px; height: 3px; border-radius: 2px; display: inline-block; }
+    .line { width: 24px; height: 3px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
     .line.solid-vyatka { background: #38bdf8; }
-    .line.dashed-north { border-top: 3px dashed #94a3b8; height: 0; }
     .line.solid-ural { background: #f59e0b; }
     .line.solid-kostroma { background: #a855f7; }
-    .line.dashed-dna { border-top: 3px dashed #22c55e; height: 0; }
+    .line.dashdot-navy { border-top: 3px dashed #fb7185; height: 0; }
+    .line.solid-current { background: #f43f5e; height: 3px; }
+    .line.dashed-north { border-top: 2px dashed #94a3b8; height: 0; }
+    .line.dashed-dna { border-top: 2px dashed #22c55e; height: 0; }
+    .pulse-marker {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #f43f5e; border: 2px solid #fff;
+      box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.35), 0 0 18px rgba(244, 63, 94, 0.8);
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Карта миграций рода (Козыревы · Максимовы · Моряковы)</h1>
-    <div>
-      <a href="index.html">← Интерактивное древо (118 персон)</a>
-      &nbsp;·&nbsp;
+    <h1>Карта миграций и судеб рода (1678–2026)</h1>
+    <nav>
+      <a href="index.html">Древо (118)</a>
+      <a href="timeline.html">Таймлайн</a>
       <a href="findings.html">Находки</a>
-    </div>
+    </nav>
   </header>
   <div id="map"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map').setView([58.0, 52.0], 5);
+    const map = L.map('map').setView([58.8, 41.0], 4);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
@@ -49,6 +57,12 @@
         color: '#94a3b8',
         title: 'Сольвычегодск (Усольский уезд)',
         desc: 'XVII–XVIII вв. Гипотетический исходный регион миграции на Вятку.'
+      },
+      {
+        coords: [65.02, 35.71],
+        color: '#fb7185',
+        title: 'Соловецкие острова — Школа юнг СФ',
+        desc: '1942–1945 гг. Учёба и служба деда <b>Евгения Ильича Козырева</b> (1929–2007).'
       },
       {
         coords: [58.29, 51.40],
@@ -107,13 +121,27 @@
         color: '#ffffff',
         weight: 2,
         opacity: 1,
-        fillOpacity: 0.9
+        fillOpacity: 0.92
       }).addTo(map).bindPopup(`<strong>${n.title}</strong><br>${n.desc}`);
     });
 
+    // Подсвеченная текущая точка: Стокгольм
+    const pulseIcon = L.divIcon({
+      className: '',
+      html: '<div class="pulse-marker"></div>',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+    L.marker([59.33, 18.07], { icon: pulseIcon })
+      .addTo(map)
+      .bindPopup('<strong>Стокгольм (Швеция)</strong><br>Современная точка: <b>Иван Козырев</b> (2026 г.).');
+
     // Гипотетическая миграция с Русского Севера на Вятку
-    L.polyline([[61.33, 46.92], [58.29, 51.40]], { color: '#94a3b8', weight: 3, dashArray: '8, 8' }).addTo(map);
-    // Вятка -> Муслюмово (Челябинск)
+    L.polyline([[61.33, 46.92], [58.29, 51.40]], { color: '#94a3b8', weight: 2.5, dashArray: '7, 7' }).addTo(map);
+    // Служба / учёба деда: Вятка -> Соловки -> Урал (Муслюмово)
+    L.polyline([[58.29, 51.40], [65.02, 35.71]], { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6' }).addTo(map);
+    L.polyline([[65.02, 35.71], [55.66, 61.61]], { color: '#fb7185', weight: 2.5, dashArray: '10, 6, 3, 6', opacity: 0.75 }).addTo(map);
+    // Вятка -> Муслюмово
     L.polyline([[58.29, 51.40], [55.66, 61.61]], { color: '#38bdf8', weight: 3 }).addTo(map);
     // Багаряк / Губернское -> Муслюмово
     L.polyline([[56.22, 61.18], [55.66, 61.61]], { color: '#f59e0b', weight: 3 }).addTo(map);
@@ -121,6 +149,8 @@
     // Кострома -> Муслюмово
     L.polyline([[58.33, 44.75], [58.15, 41.58]], { color: '#a855f7', weight: 3 }).addTo(map);
     L.polyline([[58.15, 41.58], [55.66, 61.61]], { color: '#a855f7', weight: 3, opacity: 0.85 }).addTo(map);
+    // Современная линия: Багаряк/Муслюмово -> Стокгольм
+    L.polyline([[55.66, 61.61], [59.33, 18.07]], { color: '#f43f5e', weight: 2.5, opacity: 0.85 }).addTo(map);
     // ДНК-связи
     L.polyline([[58.29, 51.40], [58.23, 51.18]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
     L.polyline([[58.29, 51.40], [58.31, 48.35]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
@@ -129,10 +159,13 @@
     legend.onAdd = () => {
       const div = L.DomUtil.create('div', 'legend');
       div.innerHTML = `
-        <div class="legend-item"><span class="line dashed-north"></span> Гипотеза (XVII–XVIII вв.)</div>
+        <div class="legend-title">Легенда маршрутов</div>
+        <div class="legend-item"><span class="line solid-current"></span> Современный маршрут (→ Стокгольм)</div>
+        <div class="legend-item"><span class="line dashdot-navy"></span> Учёба и служба (Школа юнг, Соловки)</div>
         <div class="legend-item"><span class="line solid-vyatka"></span> Вятка (Козыревы)</div>
         <div class="legend-item"><span class="line solid-ural"></span> Урал (Максимовы / Корниловы)</div>
         <div class="legend-item"><span class="line solid-kostroma"></span> Кострома (Моряковы / Смирновы)</div>
+        <div class="legend-item"><span class="line dashed-north"></span> Гипотеза (XVII–XVIII вв.)</div>
         <div class="legend-item"><span class="line dashed-dna"></span> ДНК-стыки (GEDmatch)</div>
       `;
       return div;
