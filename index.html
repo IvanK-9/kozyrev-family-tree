@@ -505,10 +505,23 @@
       if (d === 2) return isF ? "бабушка" : "дед";
       if (d === 3) return isF ? "прабабушка" : "прадед";
       if (d >= 4) return `${"пра".repeat(d - 2)}${isF ? "бабушка" : "дед"}`;
-      if ((CHILDREN_MAP.get(rootId) || []).includes(p.id)) return isF ? "дочь" : "сын";
+      const rChildren = CHILDREN_MAP.get(rootId) || [];
+      if (rChildren.includes(p.id)) return isF ? "дочь" : "сын";
+      const pChildren = CHILDREN_MAP.get(p.id) || [];
+      if (rChildren.some(c => pChildren.includes(c))) return isF ? "жена" : "муж";
       const rParents = PARENTS_MAP.get(rootId) || [];
       const pParents = PARENTS_MAP.get(p.id) || [];
       if (rParents.length && rParents.some(rp => pParents.includes(rp))) return isF ? "сестра" : "брат";
+      for (const ch of rChildren) {
+        const chParents = PARENTS_MAP.get(ch) || [];
+        const spouseId = chParents.find(id => id !== rootId);
+        if (spouseId) {
+          const spParents = PARENTS_MAP.get(spouseId) || [];
+          if (spParents.length && spParents.some(sp => pParents.includes(sp))) {
+            return isF ? "сестра супруга" : "брат супруга";
+          }
+        }
+      }
       return p.role;
     }
 
