@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта миграций — Род Козыревых / Максимовых / Моряковых</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 12px 18px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    header h1 { font-size: 16px; font-weight: 600; }
+    header a { color: #38bdf8; text-decoration: none; font-size: 14px; }
+    header a:hover { text-decoration: underline; }
+    #map { flex: 1; width: 100%; }
+    .legend { background: rgba(15, 23, 42, 0.92); color: #e2e8f0; padding: 10px 14px; border-radius: 8px; border: 1px solid #475569; font-size: 12px; line-height: 1.6; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .line { width: 22px; height: 3px; border-radius: 2px; display: inline-block; }
+    .line.solid-vyatka { background: #38bdf8; }
+    .line.dashed-north { border-top: 3px dashed #94a3b8; height: 0; }
+    .line.solid-ural { background: #f59e0b; }
+    .line.solid-kostroma { background: #a855f7; }
+    .line.dashed-dna { border-top: 3px dashed #22c55e; height: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Карта миграций рода (Козыревы · Максимовы · Моряковы)</h1>
+    <div>
+      <a href="index.html">← Интерактивное древо (118 персон)</a>
+      &nbsp;·&nbsp;
+      <a href="findings.html">Находки</a>
+    </div>
+  </header>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([58.0, 52.0], 5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const nodes = [
+      {
+        coords: [61.33, 46.92],
+        color: '#94a3b8',
+        title: 'Сольвычегодск (Усольский уезд)',
+        desc: 'XVII–XVIII вв. Гипотетический исходный регион миграции на Вятку.'
+      },
+      {
+        coords: [58.29, 51.40],
+        color: '#38bdf8',
+        title: 'с. Суна / д. Васькинцы (поч. Широковское)',
+        desc: 'Батина линия: КОЗЫРЕВЫ (1678–1958 гг.).<br>Шифры: РГАДА 1209-1-521 (1678), ЦГАКО 170-1-133а (1722), РГАДА 350-2-3869 (1745), Ф. 237 Оп. 226 Д. 435 (1894).'
+      },
+      {
+        coords: [58.23, 51.18],
+        color: '#22c55e',
+        title: 'с. Верхосунское (ДНК-стык Chr 10)',
+        desc: 'Оксана Полтавская / Сапожникова — 21.7 cM на Chr 10 (Кулябины, Опарины). 10–15 км от с. Суна.'
+      },
+      {
+        coords: [58.31, 48.35],
+        color: '#22c55e',
+        title: 'Котельничский уезд (д. Росляки / Катни)',
+        desc: 'Наталья Валова — 32.3 cM (макс. 15 cM на Chr 12). Валовы и Вепревы.'
+      },
+      {
+        coords: [56.22, 61.18],
+        color: '#f59e0b',
+        title: 'с. Багаряк (Челябинская обл.)',
+        desc: 'Мамина линия: МАКСИМОВЫ, Новых (1831–1956 гг.). Расшифрованы сканы ГАСО за 1831, 1846, 1865, 1870, 1871 гг.'
+      },
+      {
+        coords: [55.44, 60.53],
+        color: '#f59e0b',
+        title: 'с. Губернское (Челябинская обл.)',
+        desc: 'Линия КОРНИЛОВЫХ (1865–1994 гг.): Фёдор Афанасьевич, Анна Ильинична, Анастасия Фёдоровна и 9 братьев/сестёр.'
+      },
+      {
+        coords: [55.66, 61.61],
+        color: '#38bdf8',
+        title: 'с. Муслюмово (Челябинская обл.)',
+        desc: 'Место знакомства Зои Александровны Моряковой и Евгения Ильича Козырева.'
+      },
+      {
+        coords: [58.33, 44.75],
+        color: '#a855f7',
+        title: 'д. Мослово / д. Матёра (Костромская обл.)',
+        desc: 'СМИРНОВЫ: Анна Ивановна (14.02.1901, приход с. Верхневолостное). ДНК-стык Chr 9 (18.8 cM, Мария Менжунова).'
+      },
+      {
+        coords: [58.15, 41.58],
+        color: '#a855f7',
+        title: 'Сусанино (Костромская обл.)',
+        desc: 'МОРЯКОВЫ: линия бабушки Зои Александровны Моряковой.'
+      }
+    ];
+
+    nodes.forEach(n => {
+      L.circleMarker(n.coords, {
+        radius: 8,
+        fillColor: n.color,
+        color: '#ffffff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).addTo(map).bindPopup(`<strong>${n.title}</strong><br>${n.desc}`);
+    });
+
+    // Гипотетическая миграция с Русского Севера на Вятку
+    L.polyline([[61.33, 46.92], [58.29, 51.40]], { color: '#94a3b8', weight: 3, dashArray: '8, 8' }).addTo(map);
+    // Вятка -> Муслюмово (Челябинск)
+    L.polyline([[58.29, 51.40], [55.66, 61.61]], { color: '#38bdf8', weight: 3 }).addTo(map);
+    // Багаряк / Губернское -> Муслюмово
+    L.polyline([[56.22, 61.18], [55.66, 61.61]], { color: '#f59e0b', weight: 3 }).addTo(map);
+    L.polyline([[55.44, 60.53], [56.22, 61.18]], { color: '#f59e0b', weight: 3 }).addTo(map);
+    // Кострома -> Муслюмово
+    L.polyline([[58.33, 44.75], [58.15, 41.58]], { color: '#a855f7', weight: 3 }).addTo(map);
+    L.polyline([[58.15, 41.58], [55.66, 61.61]], { color: '#a855f7', weight: 3, opacity: 0.85 }).addTo(map);
+    // ДНК-связи
+    L.polyline([[58.29, 51.40], [58.23, 51.18]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
+    L.polyline([[58.29, 51.40], [58.31, 48.35]], { color: '#22c55e', weight: 2, dashArray: '5, 6' }).addTo(map);
+
+    const legend = L.control({ position: 'bottomright' });
+    legend.onAdd = () => {
+      const div = L.DomUtil.create('div', 'legend');
+      div.innerHTML = `
+        <div class="legend-item"><span class="line dashed-north"></span> Гипотеза (XVII–XVIII вв.)</div>
+        <div class="legend-item"><span class="line solid-vyatka"></span> Вятка (Козыревы)</div>
+        <div class="legend-item"><span class="line solid-ural"></span> Урал (Максимовы / Корниловы)</div>
+        <div class="legend-item"><span class="line solid-kostroma"></span> Кострома (Моряковы / Смирновы)</div>
+        <div class="legend-item"><span class="line dashed-dna"></span> ДНК-стыки (GEDmatch)</div>
+      `;
+      return div;
+    };
+    legend.addTo(map);
+  </script>
+</body>
+</html>
