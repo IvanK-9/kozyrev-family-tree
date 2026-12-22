@@ -512,6 +512,21 @@
       const rParents = PARENTS_MAP.get(rootId) || [];
       const pParents = PARENTS_MAP.get(p.id) || [];
       if (rParents.length && rParents.some(rp => pParents.includes(rp))) return isF ? "сестра" : "брат";
+      // дядя / тётя (братья и сёстры родителей)
+      const isUncleAunt = rParents.some(rp => {
+        const rpParents = PARENTS_MAP.get(rp) || [];
+        return rpParents.length && rpParents.some(g => pParents.includes(g));
+      });
+      if (isUncleAunt) return isF ? "тётя" : "дядя";
+      // двоюродный брат / сестра (дети дяди / тёти)
+      const isCousin = pParents.some(pp => {
+        const ppParents = PARENTS_MAP.get(pp) || [];
+        return rParents.some(rp => {
+          const rpParents = PARENTS_MAP.get(rp) || [];
+          return pp !== rp && rpParents.length && rpParents.some(g => ppParents.includes(g));
+        });
+      });
+      if (isCousin) return isF ? "двоюродная сестра" : "двоюродный брат";
       for (const ch of rChildren) {
         const chParents = PARENTS_MAP.get(ch) || [];
         const spouseId = chParents.find(id => id !== rootId);
