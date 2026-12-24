@@ -525,6 +525,12 @@
         return rpParents.length && rpParents.some(g => pParents.includes(g));
       });
       if (isUncleAunt) return isF ? "тётя" : "дядя";
+      // племянник / племянница (дети родного брата / сестры)
+      const isNephewNiece = pParents.some(pp => {
+        const ppParents = PARENTS_MAP.get(pp) || [];
+        return rParents.length && rParents.some(rp => ppParents.includes(rp));
+      });
+      if (isNephewNiece) return isF ? "племянница" : "племянник";
       // двоюродный брат / сестра (дети дяди / тёти)
       const isCousin = pParents.some(pp => {
         const ppParents = PARENTS_MAP.get(pp) || [];
