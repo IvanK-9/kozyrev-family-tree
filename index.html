@@ -540,14 +540,22 @@
         });
       });
       if (isCousin) return isF ? "двоюродная сестра" : "двоюродный брат";
+      const rootPerson = RAW_DATA.find(x => x.id === rootId);
+      const spWord = (rootPerson && rootPerson.sex === "Ж") ? "мужа" : "жены";
       for (const ch of rChildren) {
         const chParents = PARENTS_MAP.get(ch) || [];
         const spouseId = chParents.find(id => id !== rootId);
         if (spouseId) {
           const spParents = PARENTS_MAP.get(spouseId) || [];
           if (spParents.length && spParents.some(sp => pParents.includes(sp))) {
-            return isF ? "сестра супруга" : "брат супруга";
+            return isF ? `сестра ${spWord}` : `брат ${spWord}`;
           }
+          // племянники супруга/супруги
+          const isSpouseNephew = pParents.some(pp => {
+            const ppParents = PARENTS_MAP.get(pp) || [];
+            return spParents.length && spParents.some(sp => ppParents.includes(sp));
+          });
+          if (isSpouseNephew) return isF ? `племянница ${spWord}` : `племянник ${spWord}`;
         }
       }
       return p.role;
