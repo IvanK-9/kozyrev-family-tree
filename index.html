@@ -512,8 +512,10 @@
       if (d >= 4) return `${"пра".repeat(d - 2)}${isF ? "бабушка" : "дед"}`;
       const rChildren = CHILDREN_MAP.get(rootId) || [];
       if (rChildren.includes(p.id)) return isF ? "дочь" : "сын";
-      const pChildren = CHILDREN_MAP.get(p.id) || [];
-      if (rChildren.some(c => pChildren.includes(c))) return isF ? "жена" : "муж";
+      // внук / внучка (дети детей)
+      if (rChildren.some(c => (CHILDREN_MAP.get(c) || []).includes(p.id))) return isF ? "внучка" : "внук";
+      // супруг / супруга (общий ребёнок)
+      if (rChildren.some(c => (PARENTS_MAP.get(c) || []).includes(p.id))) return isF ? "жена" : "муж";
       const rParents = PARENTS_MAP.get(rootId) || [];
       const pParents = PARENTS_MAP.get(p.id) || [];
       if (rParents.length && rParents.some(rp => pParents.includes(rp))) return isF ? "сестра" : "брат";
