@@ -268,7 +268,7 @@
 </style>
 </head>
 <body>
-<div class="site-nav"><span class="brand">Род Козыревых · Максимовых · Моряковых</span><nav><a href="index.html" class="active">Древо (118)</a><a href="map.html" class="">Карта миграций</a><a href="timeline.html" class="">Таймлайн</a><a href="findings.html" class="">Находки</a></nav></div>
+<div class="site-nav"><span class="brand">Род Козыревых · Максимовых · Моряковых</span><nav><a href="index.html" class="active">Древо</a><a href="map.html" class="">Карта миграций</a><a href="timeline.html" class="">Таймлайн</a><a href="findings.html" class="">Находки</a></nav></div>
   <header>
     <div class="container">
       <div class="header-top">
@@ -361,7 +361,7 @@
       {id:49, group:"Прадеды и старше", name:"Козырева Агафья Прокопьевна", maiden:"", sex:"Ж", born:"1902", died:"1992", place:"", role:"жена Ильи Васильевича", parents:"Прокопий Никанорович Козырев + Ольга Алексеевна Ульянова", note:"", status:"семейная_легенда"},
       {id:50, group:"Прадеды и старше", name:"Моряков Александр Васильевич", maiden:"", sex:"М", born:"1900", died:"03.1944", place:"Сусанинский р-н (д. Бараново?)", role:"прадед", parents:"Секлетия Алексеевна Голубкова", note:"по словам Зои Александровны: из Сусанино, возможно был детдомовским; в ОБД есть 1898 г.р. из д. Бараново", status:"семейная_легенда"},
       {id:51, group:"Прадеды и старше", name:"Морякова Анна Ивановна", maiden:"Смирнова", sex:"Ж", born:"14.06.1901", died:"10.07.1982", place:"", role:"прабабушка", parents:"Иван Ефимович Смирнов + Александра Ивановна Смирнова", note:"Кладбище г. Заречный, Сектор 2, ряд 10, место 17 (zarechnyppd.ru/places/?ELEMENT_ID=253986); ранее в базе 14.02.1901", status:"семейная_легенда"},
-      {id:52, group:"Прадеды и старше", name:"Козырев Василий Васильевич", maiden:"", sex:"М", born:"", died:"", place:"", role:"прапрадед", parents:"", note:"", status:"семейная_легенда"},
+      {id:52, group:"Прадеды и старше", name:"Козырев Василий Васильевич", maiden:"", sex:"М", born:"", died:"", place:"д. Васькинцы (поч. Широковское), Сунская вол., Слободский у.", role:"прапрадед", parents:"", note:"отец Ильи Васильевича Козырева (1894–02.1958)", status:"семейная_легенда"},
       {id:53, group:"Прадеды и старше", name:"Голубкова Секлетия Алексеевна", maiden:"", sex:"Ж", born:"", died:"1956", place:"", role:"прапрабабушка", parents:"", note:"фамилия читается неуверенно", status:"сомнительно"},
       {id:54, group:"Прадеды и старше", name:"Смирнов Иван Ефимович", maiden:"", sex:"М", born:"", died:"", place:"", role:"прапрадед", parents:"", note:"", status:"семейная_легенда"},
       {id:55, group:"Прадеды и старше", name:"Смирнова Александра Ивановна", maiden:"", sex:"Ж", born:"", died:"", place:"", role:"прапрабабушка", parents:"", note:"", status:"семейная_легенда"},
@@ -438,7 +438,7 @@
       const s = (p.name + " " + p.maiden + " " + p.parents + " " + p.place).toLowerCase();
       if (s.includes("моряков") || s.includes("смирнов") || s.includes("голубков") || s.includes("борщ")) return "kostroma";
       if (s.includes("максимов") || s.includes("новых") || s.includes("мышкин") || s.includes("корнилов") || s.includes("сысоев") || s.includes("ершов") || s.includes("шумихин") || s.includes("мелёшкин")) return "ural";
-      if (s.includes("козырев") || s.includes("овечкин") || s.includes("лекомцев") || s.includes("романск") || s.includes("васьк") || s.includes("васк")) return "vyatka";
+      if (s.includes("козырев") || s.includes("овечкин") || s.includes("лекомцев") || s.includes("романск") || s.includes("васьк") || s.includes("васк") || s.includes("ежов")) return "vyatka";
       return "other";
     }
 
